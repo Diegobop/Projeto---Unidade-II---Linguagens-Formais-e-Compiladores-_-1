@@ -105,3 +105,74 @@ x = 5;
 while (x) { x = x - 1; }
 ```
 **Justificativa.** Léxica e sintaticamente correto (`enquanto = "while" "(" expressao ")" bloco`, e `x` é uma `expressao`). A gramática, porém, não distingue tipos; a restrição semântica "a condição de `while` deve ser booleana" é violada, pois `x` é `int` → `M004`. (Variantes semânticas: `print(y);` com `y` indefinida → `M001`; `1 / 0` → `M002`.)
+
+## 5. Lexer
+
+### 5.1 Tabela de tokens
+Ver seção 1 (tipo, padrão e exemplo).
+
+### 5.2 Autômato finito determinístico (tabela de transições)
+
+Estado inicial: `q0`. Classes de entrada: `LETRA`, `DIGITO`, cada símbolo `+ - * / ( ) { } ; = < > !` (a própria classe), `NL` (`\n`), `ESPACO`, `OUTRO`; `ANY` é curinga (qualquer classe sem transição própria no estado). "(bloqueada)" significa que o autômato para. Transições não listadas levam ao erro (ou, se houver estado final já visitado, ao *retrocesso* da correspondência mais longa).
+
+Estados finais e o token que reconhecem:
+
+| Estado final | Token |
+|---|---|
+| `q_id` | ID |
+| `q_int` | INT |
+| `q_mais` | MAIS |
+| `q_menos` | MENOS |
+| `q_mult` | MULT |
+| `q_div` | DIV |
+| `q_lp` | LPAREN |
+| `q_rp` | RPAREN |
+| `q_lb` | LBRACE |
+| `q_rb` | RBRACE |
+| `q_pv` | PONTO_VIRGULA |
+| `q_atrib` | ATRIB |
+| `q_igual` | IGUAL |
+| `q_dif` | DIFERENTE |
+| `q_menor` | MENOR |
+| `q_menor_ig` | MENOR_IGUAL |
+| `q_maior` | MAIOR |
+| `q_maior_ig` | MAIOR_IGUAL |
+| `q_comlinha` | COMENTARIO (descartado) |
+| `q_comfim` | COMENTARIO (descartado) |
+
+Estados **não finais com tratamento de erro**: `q_numruim` (dígitos seguidos de letra → `L002`), `q_combloco`/`q_comstar` (fim do arquivo dentro de `/* */` → `L003`), `q_bang` (`!` sem `=` → `L001`).
+
+| Estado | Classe de entrada | Próximo estado |
+|---|---|---|
+| `q0` | `LETRA` | `q_id` |
+| `q_id` | `LETRA` | `q_id` |
+| `q_id` | `DIGITO` | `q_id` |
+| `q0` | `DIGITO` | `q_int` |
+| `q_int` | `DIGITO` | `q_int` |
+| `q_int` | `LETRA` | `q_numruim` |
+| `q0` | `+` | `q_mais` |
+| `q0` | `-` | `q_menos` |
+| `q0` | `*` | `q_mult` |
+| `q0` | `(` | `q_lp` |
+| `q0` | `)` | `q_rp` |
+| `q0` | `{` | `q_lb` |
+| `q0` | `}` | `q_rb` |
+| `q0` | `;` | `q_pv` |
+| `q0` | `/` | `q_div` |
+| `q_div` | `/` | `q_comlinha` |
+| `q_div` | `*` | `q_combloco` |
+| `q_comlinha` | `NL` | (bloqueada) |
+| `q_comlinha` | `ANY` | `q_comlinha` |
+| `q_combloco` | `*` | `q_comstar` |
+| `q_combloco` | `ANY` | `q_combloco` |
+| `q_comstar` | `*` | `q_comstar` |
+| `q_comstar` | `/` | `q_comfim` |
+| `q_comstar` | `ANY` | `q_combloco` |
+| `q0` | `=` | `q_atrib` |
+| `q_atrib` | `=` | `q_igual` |
+| `q0` | `<` | `q_menor` |
+| `q_menor` | `=` | `q_menor_ig` |
+| `q0` | `>` | `q_maior` |
+| `q_maior` | `=` | `q_maior_ig` |
+| `q0` | `!` | `q_bang` |
+| `q_bang` | `=` | `q_dif` |
