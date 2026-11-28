@@ -13,5 +13,6 @@ for (i = 0; i < 5; i = i + 1) {
 if (soma > 20) {
     print(soma);
 } else {
-    print(0);          // soma = 10, imprime 0
+    print(0);    
+          // soma = 10, imprime 0
 }
