@@ -1,3 +1,9 @@
+# Resultados esperados:
+# L001 - Rejeitar caracteres inválidos na linguagem.
+# L002 - Rejeitar números malformados, como 1x e 2abc.
+# L003 - Rejeitar comentários de bloco não fechados.
+# Os testes também verificam a linha e a coluna em que os erros léxicos são identificados.
+
 import pytest
 from src.erros import ErroLexico
 from src.lexer import tokenizar
