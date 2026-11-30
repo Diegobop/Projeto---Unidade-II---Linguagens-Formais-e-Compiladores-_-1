@@ -1,3 +1,13 @@
+# Resultados esperados:
+# S001 - Rejeitar comandos com tokens obrigatórios ausentes ou inesperados.
+# S002 - Rejeitar expressões inválidas ou incompletas.
+# S003 - Rejeitar comandos sintaticamente inválidos.
+# S004 - Rejeitar laços for com cláusulas ausentes ou malformadas.
+# S005 - Rejeitar estruturas de controle sem bloco obrigatório.
+# S006 - Rejeitar blocos não fechados.
+# Verificar a posição e a mensagem do erro no for sem atualização.
+# Garantir que erros léxicos sejam propagados antes da análise sintática.
+
 import pytest
 from src.erros import ErroSintatico
 from src.parser import parse
