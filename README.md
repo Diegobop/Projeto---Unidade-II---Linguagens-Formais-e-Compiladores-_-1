@@ -46,4 +46,5 @@ As ferramentas utilizadas e suas finalidades estão documentadas em [declaracao_
 
 ## Vídeo de apresentação
 
-docs/apresentacao.mp4
+https://drive.google.com/file/d/1saiAGBpuli3APygoQMVOBaKrNhtHAoSL/view?usp=drive_link
+
