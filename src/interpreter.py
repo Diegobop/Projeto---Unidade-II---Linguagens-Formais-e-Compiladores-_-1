@@ -9,7 +9,7 @@ from .ast_nodes import (Atribuicao, BinOp, Bloco, Bool, For, If, Num, Print,
 from .erros import ErroSemantico, MiniLangError
 from .parser import parse
 
-LIMITE_PADRAO = 100_000  
+LIMITE_PADRAO = 100_000
 
 
 def tipo_de(v):
