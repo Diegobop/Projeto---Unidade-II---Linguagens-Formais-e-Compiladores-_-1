@@ -46,4 +46,4 @@ As ferramentas utilizadas e suas finalidades estão documentadas em [declaracao_
 
 ## Vídeo de apresentação
 
-https://github.com/Diegobop/minilang-compilador/edit/main/README.md#:~:text=apresentacao.mp4,diario_de_bordo.md
+docs/apresentacao.mp4
